@@ -35,6 +35,7 @@ Ohne Konto, ohne Telefonnummer, ohne Server, der deine Nachrichten speichert.
 - [🛠️ Selbst bauen](#️-selbst-bauen)
 - [📁 Projektaufbau](#-projektaufbau)
 - [🗺️ Ideen für später](#️-ideen-für-später)
+- [🤝 Mitmachen](#-mitmachen)
 - [📄 Lizenz](#-lizenz)
 
 </details>
@@ -331,6 +332,10 @@ whatsup/
 - [x] Millionen-Quiz im Chat
 
 </details>
+
+## 🤝 Mitmachen
+
+Fehler gefunden oder eine Idee? Erstelle ein [Issue](https://github.com/Jeremy-Jud/whatsup/issues/new/choose). Wie du mithelfen kannst, steht in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 📄 Lizenz
 

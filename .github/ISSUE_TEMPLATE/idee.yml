@@ -1,0 +1,21 @@
+name: 💡 Idee vorschlagen
+description: Eine neue Funktion oder Verbesserung für WhatsUp vorschlagen
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: Deine Idee
+      description: Was soll WhatsUp können?
+    validations:
+      required: true
+  - type: textarea
+    id: warum
+    attributes:
+      label: Wofür brauchst du das?
+      description: Beschreib kurz, wann dir die Funktion helfen würde.
+  - type: textarea
+    id: vorbild
+    attributes:
+      label: Vorbild
+      description: Optional. Gibt es das schon in einer anderen App (z. B. WhatsApp, Signal, Discord)?

@@ -109,7 +109,7 @@ Mit **Test senden** kommt nach 5 Sekunden ein echter Test-Push über den Server.
 | 📄 **Dateien** | PDFs, Word, ZIP und alles andere bis 25 MB über 📎, Strg+V oder Drag & Drop. Bei Programmdateien (.exe, .bat …) warnt WhatsUp vor dem Speichern |
 | 😊 **Emojis** | Emoji-Auswahl mit Kategorien und „Zuletzt benutzt“. Nachrichten nur aus Emojis werden groß angezeigt |
 | 🩷 **Sticker** | Exklusiv für einen Nutzer: Sticker aus eigenen Bildern erstellen (rund, eckig oder ganzes Bild, Größe, Text), speichern und senden. Alle anderen sehen die Sticker nur und können sie weder speichern noch benutzen |
-| 🎤 **Sprachnachrichten** | Mikrofon-Knopf im Chat (erscheint, wenn das Eingabefeld leer ist). Aufnahme mit Live-Pegel, verwerfen oder senden. Abspielen mit Wellenform, Vorspulen per Tippen und 1×/1,5×/2× Tempo. Funktioniert zwischen Windows, iPhone und Browser |
+| 🎤 **Sprachnachrichten** | Mikrofon-Knopf im Chat (erscheint, wenn das Eingabefeld leer ist). Aufnahme mit Live-Pegel und Stimmeffekten (Helium, Roboter, Monster), verwerfen oder senden. Abspielen mit Wellenform, Vorspulen per Tippen und 1×/1,5×/2× Tempo. Funktioniert zwischen Windows, iPhone und Browser |
 | 📞 **Anrufe** | Sprach- und Videoanrufe im Einzelchat, direkt verschlüsselt zwischen den Geräten. Eigenes Bild klein in der Ecke (verschiebbar, antippen zum Tauschen), Kamera drehen, stummschalten, Kamera aus. Verpasste Anrufe stehen im Chat |
 | 🌅 **Status** | Wie bei WhatsApp: ein oder mehrere Bilder mit Beschreibung teilen, 24 Stunden sichtbar. Ansehen als Slides (tippen, wischen, gedrückt halten = Pause), Reaktionen mit Emojis, „Angesehen von“ für deine eigenen Status |
 

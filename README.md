@@ -54,6 +54,7 @@ Beide laufen unter Windows 10/11 (64-Bit).
 
 Danach Namen eingeben und fertig. Du bekommst deinen eigenen **6-stelligen Code**.
 
+> [!WARNING]
 > **„Der Computer wurde durch Windows geschützt“?**
 > Die App ist (noch) nicht mit einem kostenpflichtigen Zertifikat signiert, deshalb warnt Windows SmartScreen.
 > Klicke auf **„Weitere Informationen“** und dann auf **„Trotzdem ausführen“**.
@@ -77,6 +78,7 @@ iPhone und iPad pausieren Apps im Hintergrund. Nachrichten, die in der Zwischenz
 Damit du sie mitbekommst, schalte in WhatsUp unter **Einstellungen → Benachrichtigungen** die Benachrichtigungen ein. Dann bekommst du eine **Push-Benachrichtigung**, auch wenn WhatsUp geschlossen ist, auf dem Sperrbildschirm und in der Mitteilungszentrale (ab iOS 16.4, nur vom Home-Bildschirm aus).
 Mit **Test senden** kommt nach 5 Sekunden ein echter Test-Push über den Server. Sperr in der Zeit dein Handy, dann siehst du, wie er auf dem Sperrbildschirm aussieht.
 
+> [!NOTE]
 > Auf Android und am PC zeigt die Push-Benachrichtigung das Profilbild des Absenders. iPhone und iPad zeigen bei Web-Apps immer das App-Symbol; das Profilbild kann Apple dort nur bei Apps aus dem App Store anzeigen.
 
 ## ✨ Funktionen
@@ -217,14 +219,16 @@ Ist dein Freund offline, landet die Nachricht **Ende-zu-Ende-verschlüsselt** in
 - **Sichere Updates:** Updates kommen nur aus den offiziellen Releases dieses Repos über HTTPS. Vor der Installation wird die SHA-512-Prüfsumme geprüft.
 - **Geprüfte Abhängigkeiten:** Dependabot und Secret Scanning sind aktiv.
 
-Wichtig zu wissen:
-- Wer deinen Code kennt, kann dich adden. Gib ihn also nur Leuten, mit denen du chatten willst.
-- Bei einer direkten Verbindung sieht dein Chatpartner deine IP-Adresse. Das ist bei jeder Peer-to-Peer-Verbindung so.
-- Der Chatverlauf liegt in deinem Windows-Benutzerprofil (`%APPDATA%\Chatbox`). Nachrichten, Bilder und Dateien sind verschlüsselt, Profil, Freundesliste und Einstellungen nicht. Wer an deinem angemeldeten Windows-Konto sitzt, kann WhatsUp öffnen und alles lesen.
-- „schreibt…“ geht nur direkt an verbundene Chatpartner, nie über einen Server. Die GIF-Suche schickt deine Suchbegriffe an GIPHY und lädt die Vorschaubilder von dort.
-- Verschwindende Nachrichten verschwinden nur bei Geräten mit WhatsUp ab Version 1.29. Screenshots oder Weiterleiten können sie trotzdem festhalten.
-- In Gruppen verbinden sich alle Mitglieder direkt miteinander. Damit sehen auch Gruppenmitglieder, die du nicht geaddet hast, deine IP-Adresse.
-- Der Briefkasten-Server sieht keine Inhalte, aber **Metadaten**: welcher Code wann wie große Nachrichten an welchen Code schickt, sowie IP-Adressen.
+> [!IMPORTANT]
+> **Wichtig zu wissen**
+>
+> - Wer deinen Code kennt, kann dich adden. Gib ihn also nur Leuten, mit denen du chatten willst.
+> - Bei einer direkten Verbindung sieht dein Chatpartner deine IP-Adresse. Das ist bei jeder Peer-to-Peer-Verbindung so.
+> - Der Chatverlauf liegt in deinem Windows-Benutzerprofil (`%APPDATA%\Chatbox`). Nachrichten, Bilder und Dateien sind verschlüsselt, Profil, Freundesliste und Einstellungen nicht. Wer an deinem angemeldeten Windows-Konto sitzt, kann WhatsUp öffnen und alles lesen.
+> - „schreibt…“ geht nur direkt an verbundene Chatpartner, nie über einen Server. Die GIF-Suche schickt deine Suchbegriffe an GIPHY und lädt die Vorschaubilder von dort.
+> - Verschwindende Nachrichten verschwinden nur bei Geräten mit WhatsUp ab Version 1.29. Screenshots oder Weiterleiten können sie trotzdem festhalten.
+> - In Gruppen verbinden sich alle Mitglieder direkt miteinander. Damit sehen auch Gruppenmitglieder, die du nicht geaddet hast, deine IP-Adresse.
+> - Der Briefkasten-Server sieht keine Inhalte, aber **Metadaten**: welcher Code wann wie große Nachrichten an welchen Code schickt, sowie IP-Adressen.
 
 Sicherheitslücke gefunden? Bitte lies die [Sicherheitsrichtlinie](SECURITY.md).
 
@@ -256,6 +260,7 @@ Die Web-Version wird bei jedem Push auf `main` automatisch auf GitHub Pages ver�
 
 **GIF-Suche einschalten:** Unter [developers.giphy.com](https://developers.giphy.com) kostenlos einen API-Schlüssel erstellen und in `src/app.js` bei `const GIPHY_KEY = '';` eintragen. Ohne Schlüssel ist der GIF-Reiter ausgeblendet.
 
+> [!TIP]
 > Unter Windows PowerShell funktioniert `npm` manchmal nicht, weil die Skriptausführung gesperrt ist. Nimm dann `npm.cmd install` und `npm.cmd start`.
 
 ## 📁 Projektaufbau

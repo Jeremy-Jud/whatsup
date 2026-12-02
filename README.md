@@ -287,6 +287,16 @@ relay/               # Briefkasten-Server (Cloudflare Worker): npm install && np
 
 ## 🗺️ Ideen für später
 
+**Geplant:**
+
+- [ ] Mehrere Geräte gleichzeitig (z. B. PC und iPhone mit demselben Code)
+- [ ] Gruppenanrufe
+- [ ] Bildschirm teilen in Anrufen
+- [ ] macOS- und Linux-Version
+
+<details>
+<summary><b>✅ Schon erledigt (19)</b></summary>
+
 - [x] Gruppenchats
 - [x] Bilder & GIFs senden
 - [x] Emoji-Auswahl
@@ -306,10 +316,8 @@ relay/               # Briefkasten-Server (Cloudflare Worker): npm install && np
 - [x] Verschlüsselter lokaler Verlauf (Windows)
 - [x] Mini-Spiele, geplante Nachrichten, @Erwähnungen, QR-Code, Wochenrückblick
 - [x] Millionen-Quiz im Chat
-- [ ] Mehrere Geräte gleichzeitig (z. B. PC und iPhone mit demselben Code)
-- [ ] Gruppenanrufe
-- [ ] Bildschirm teilen in Anrufen
-- [ ] macOS- und Linux-Version
+
+</details>
 
 ## 📄 Lizenz
 

@@ -18,13 +18,16 @@ test('Fenster meldet, wenn es weg ist (versteckt oder minimiert)', () => {
 
 test('UpReels spielt nicht, solange das Fenster weg ist', () => {
   assert.ok(app.includes("if (view !== 'viewReels' || document.hidden || winAway) { pauseAll(); return; }"));
-  assert.ok(app.includes("if (away) reels.pauseAll(); else if (view === 'viewReels') reels.playVisible();"));
+  assert.ok(app.includes("if (away) releaseMedia(); else if (view === 'viewReels') reels.playVisible();"));
+  const rel = app.match(/function releaseMedia\(\) \{[\s\S]*?\n {2}\}/);
+  assert.ok(rel && rel[0].includes('reels.unloadAll()') && rel[0].includes('voice.release()'), 'Fenster weg: Reels und Sprachnachricht entladen');
+  assert.ok(app.includes("v.pause(); if (v.getAttribute('src')) { v.removeAttribute('src'); v.load(); }"), 'Videos werden entladen, nicht nur pausiert');
 });
 
 test('Schliessen setzt die App zurück auf die Chats und stoppt Wiedergaben', () => {
   const fn = app.match(/function resetForClose\(\) \{[\s\S]*?\n {2}\}/);
   assert.ok(fn, 'resetForClose gefunden');
-  for (const part of ['reels.pauseAll()', 'voice.stop(false)', 'voice.stopPlayback()', 'video.close()', 'video.closePlayer()',
+  for (const part of ['reels.unloadAll()', 'voice.stop(false)', 'voice.stopPlayback(true)', 'video.close()', 'video.closePlayer()',
     'music.closePicker()', 'stories.viewer.close()', 'kritzel.minimize()', 'closeModal()', 'closeChat()', "show('viewList')"]) {
     assert.ok(fn[0].includes(part), part);
   }

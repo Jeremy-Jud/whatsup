@@ -233,6 +233,7 @@ Ist dein Freund offline, landet die Nachricht **Ende-zu-Ende-verschlüsselt** in
 > - Verschwindende Nachrichten verschwinden nur bei Geräten mit WhatsUp ab Version 1.29. Screenshots oder Weiterleiten können sie trotzdem festhalten.
 > - In Gruppen verbinden sich alle Mitglieder direkt miteinander. Damit sehen auch Gruppenmitglieder, die du nicht geaddet hast, deine IP-Adresse.
 > - Der Briefkasten-Server sieht keine Inhalte, aber **Metadaten**: welcher Code wann wie große Nachrichten an welchen Code schickt, sowie IP-Adressen.
+> - Bei Kritzelpost sieht der Spieleserver keine Zeichnungen oder Sätze, aber wer mitspielt und wer wann dran ist.
 
 Sicherheitslücke gefunden? Bitte lies die [Sicherheitsrichtlinie](SECURITY.md).
 

@@ -119,14 +119,12 @@ Mit **Test senden** kommt nach 5 Sekunden ein echter Test-Push über den Server.
 | ⭐ **WhatsUp Pro** | Gratis, kein Geld: Wer 10'000 Nachrichten geschickt hat, bekommt den Erfolg „WhatsUp Pro“ und damit Pro (Fortschritt unter 🏆 Erfolge und Du → WhatsUp Pro). Pro bringt das Pro-Abzeichen, exklusive bewegte Designs (Polarlicht, Code-Regen, Vulkan), alle Rahmen und Banner plus animierte Pro-Rahmen und -Banner, die Mini-Spiele 4 gewinnt und Galgenmännchen, Kritzelpost starten und den Streak-Retter (einmal im Monat einen verpassten Tag retten). Admins haben Pro immer und können es verschenken. Ohne Pro geht nichts verloren |
 | 🎁 **Geschenke** | Admins verschenken Rahmen, Banner, Pro-Designs oder WhatsUp Pro. Die Person bekommt ein Geschenk mit Konfetti, packt es aus (Bild, Name, Beschreibung, von wem) und fordert es ein |
 | 🎄 **Weihnachts-Event** | Eigener Reiter „Event“ mit leuchtendem Weihnachtsbaum, Fortschrittsbalken und Countdown. Schreiben alle zusammen 10 000 Nachrichten bis Weihnachten, bekommt jeder, der mitgemacht hat, den exklusiven Rahmen „Weihnachtsmütze“, den es danach nie wieder gibt |
-| 🔔 **Benachrichtigungen** | Windows-Benachrichtigungen wie bei Teams/Discord mit Profilbild. Ein Klick öffnet den Chat. Roter Zähler am Taskleisten-Icon |
+| 🔔 **Benachrichtigungen** | Windows-Benachrichtigungen wie bei Teams/Discord mit Profilbild, blinkende Taskleiste und roter Zähler am Taskleisten-Icon. Ein Klick öffnet den Chat |
 | ↩️ **Direkt antworten** | Wie bei Teams direkt in der Benachrichtigung antworten, ohne WhatsUp zu öffnen. `Enter` sendet, `Shift+Enter` macht eine neue Zeile (eigenes Benachrichtigungsfenster unten rechts, in den Einstellungen abschaltbar) |
 | 🖥️ **Hintergrund** | ✕ schließt nicht, WhatsUp läuft unten rechts im Infobereich weiter. Optional mit Windows starten |
-| ⚙️ **Einstellungen** | Profil, Hell/Dunkel, Benachrichtigungen, immer im Vordergrund |
 | 🔄 **Updates** | In der App nach Updates suchen und direkt installieren |
-| 🌓 **Minimalistisch** | Schlichtes Design, hell oder dunkel passend zu Windows |
+| 🌓 **Hell & Dunkel** | Schlichtes Design, hell oder dunkel passend zu Windows |
 | 🟢 **Online-Status** | Du siehst, wer gerade online ist |
-| 🔔 **Benachrichtigungen** | Desktop-Meldung und blinkende Taskleiste bei neuen Nachrichten |
 | ✓✓ **Zustellstatus** | 🕓 wartet · ✓ gesendet · ✓✓ angekommen · blaue ✓✓ gelesen. „Info“ zeigt, wer wann gelesen hat |
 | 📬 **Warteschlange** | Nachrichten an Offline-Freunde werden automatisch zugestellt, sobald ihr beide online seid |
 | 💾 **Lokaler Verlauf** | Chats bleiben nur auf deinem Gerät gespeichert, in der Windows-App verschlüsselt |

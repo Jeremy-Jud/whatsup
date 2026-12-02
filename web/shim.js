@@ -84,6 +84,7 @@
       if (pendingChat) { const c = pendingChat; pendingChat = null; if (clickHandler) clickHandler(c); }
     },
     onHidden: noop,
+    onAway: noop,
     // Im Browser gibt es keinen vom Betriebssystem geschützten Schlüssel: Verlauf bleibt unverschlüsselt
     storageKey: () => Promise.resolve(null),
   };

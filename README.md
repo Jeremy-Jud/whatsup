@@ -15,6 +15,7 @@ Ohne Konto, ohne Telefonnummer, ohne Server, der deine Nachrichten speichert.
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green)](LICENSE)
 ![Plattform](https://img.shields.io/badge/Plattform-Windows-blue)
 ![Electron](https://img.shields.io/badge/Electron-45-47848f?logo=electron)
+[![Web-Version](https://github.com/Jeremy-Jud/whatsup/actions/workflows/web.yml/badge.svg)](https://github.com/Jeremy-Jud/whatsup/actions/workflows/web.yml)
 
 </div>
 

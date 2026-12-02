@@ -44,7 +44,8 @@ Du bekommst so schnell wie möglich eine Rückmeldung. Nach dem Fix wird die Lü
 - Der Freundescode ist gleichzeitig die Adresse im Netzwerk. Wer den Code kennt, kann eine Verbindung aufbauen.
 - Es gibt keine Prüfung, dass ein Gerät dauerhaft derselben Person gehört (kein Schlüssel-Fingerprint).
 - Chatpartner sehen bei einer direkten Verbindung gegenseitig ihre IP-Adresse.
-- Der lokale Chatverlauf wird unverschlüsselt im Benutzerprofil gespeichert.
+- Windows-App: Nachrichten, Bilder und Dateien liegen verschlüsselt (AES-256-GCM) im Benutzerprofil, der Schlüssel ist per DPAPI an den Windows-Benutzer gebunden. Profil, Freundesliste und Einstellungen sind nicht verschlüsselt, und wer am angemeldeten Windows-Konto sitzt, kann alles lesen.
+- Web-Version: Der Verlauf liegt unverschlüsselt im Speicher des Browsers.
 - Der Briefkasten-Server sieht Metadaten: Absender- und Empfänger-Code, Zeitpunkt, Größe und IP-Adressen. Schlüssel werden beim ersten Kontakt ohne zusätzliche Bestätigung übernommen („trust on first use“). Ein Server, der von Anfang an bösartig ist, könnte also einen falschen Schlüssel ausliefern, bevor sich zwei Geräte direkt verbunden haben.
 - Wer den Bestätigungscode vom bisherigen Gerät bekommt (z. B. durch einen Trick: „Schick mir mal den Code“), kann das Konto übernehmen. Die App warnt davor.
 - Nachrichten, die Freunde über den Briefkasten schicken, bevor sie vom Umzug erfahren haben, sind noch für den alten Schlüssel verschlüsselt und können auf dem neuen Gerät nicht gelesen werden. Das Zeitfenster ist kurz, weil das neue Gerät beim Start allen Freunden seine neuen Schlüssel schickt.

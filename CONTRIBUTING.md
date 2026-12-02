@@ -15,6 +15,11 @@ Schön, dass du helfen willst!
 3. `npm test` muss durchlaufen.
 4. Pull Request nach `main` öffnen und kurz beschreiben, was sich ändert.
 
+## Server
+
+- [Briefkasten-Server](relay/README.md) (`relay/`): Offline-Zustellung und Push
+- [Spieleserver](games/README.md) (`games/`): Kritzelpost
+
 Gut zu wissen:
 - Jeder Push auf `main` veröffentlicht sofort die Web-Version. Deshalb wird nichts direkt nach `main` gepusht.
 - Texte in der App und in der Doku sind auf Deutsch.

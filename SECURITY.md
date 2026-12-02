@@ -42,7 +42,7 @@ Du bekommst so schnell wie möglich eine Rückmeldung. Nach dem Fix wird die Lü
 **Bekannte Grenzen:**
 - Updates sind nicht code-signiert. Die Prüfsumme schützt vor beschädigten Downloads, aber wer Schreibrechte auf dieses Repo hat, kann Updates veröffentlichen. Darum ist Zwei-Faktor-Anmeldung für den Account wichtig.
 - Der Freundescode ist gleichzeitig die Adresse im Netzwerk. Wer den Code kennt, kann eine Verbindung aufbauen.
-- Es gibt keine Prüfung, dass ein Gerät dauerhaft derselben Person gehört (kein Schlüssel-Fingerprint).
+- Ob ein Schlüssel wirklich deinem Freund gehört, prüfst du nur, wenn ihr die **Sicherheitsnummer** (60 Ziffern, in der Chat-Info) vergleicht. Ändert sich der Schlüssel (neues Gerät, Backup), steht ein Hinweis im Chat.
 - Chatpartner sehen bei einer direkten Verbindung gegenseitig ihre IP-Adresse.
 - Windows-App: Nachrichten, Bilder und Dateien liegen verschlüsselt (AES-256-GCM) im Benutzerprofil, der Schlüssel ist per DPAPI an den Windows-Benutzer gebunden. Profil, Freundesliste und Einstellungen sind nicht verschlüsselt, und wer am angemeldeten Windows-Konto sitzt, kann alles lesen.
 - Web-Version: Der Verlauf liegt unverschlüsselt im Speicher des Browsers.

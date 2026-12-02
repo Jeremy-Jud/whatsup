@@ -118,6 +118,7 @@ Mit **Test senden** kommt nach 5 Sekunden ein echter Test-Push über den Server.
 | | |
 |---|---|
 | 🎮 **Mini-Spiele** | Tic-Tac-Toe und Schere, Stein, Papier direkt im Chat (＋ → Spiel). In Gruppen wählst du deinen Gegner, die anderen schauen zu. Bei Schere, Stein, Papier siehst du die Wahl des anderen erst nach deiner eigenen. Beim **Glücksrad** stellst du eine Frage mit 2–12 Feldern, jemand anderes dreht, und das Ergebnis ist fair ausgelost (Commit/Reveal mit SHA-256) |
+| ✏️ **Kritzelpost** | Stille Post mit Zeichnungen für Gruppen: abwechselnd zeichnen und raten. Am Schluss deckt der Spielleiter Karte für Karte auf, alle schauen zu. Starten kann man mit WhatsUp Pro, mitspielen kann jeder |
 | 💰 **Millionen-Quiz** | 15 Fragen von leicht bis schwer, Geldleiter bis 1 Million mit Sicherheitsstufen bei 500 und 16 000 Fr. und drei Joker (50:50, Publikum, Anruf). Alle im Chat spielen für sich, wer am meisten Geld hat, gewinnt. Gestellte Fragen kommen erst wieder, wenn du alle Fragen einer Stufe gesehen hast |
 | 🔥 **Streaks** | Wie bei Snapchat: Schreibt ihr euch im Einzelchat jeden Tag beide mindestens eine Nachricht, wächst der Streak (🔥12 hinter dem Namen).  Kurz vor Mitternacht warnt ⏳ und eine Erinnerung; verpasst ihr einen Tag, ist der Streak weg |
 | 🏆 **Erfolge** | 33 Erfolge zum Freischalten, z. B. 25 Nachrichten, erstes GIF, Nachteule, 7 Tage am Stück oder 5 gewonnene Mini-Spiele |

@@ -267,22 +267,33 @@ Die Web-Version wird bei jedem Push auf `main` automatisch auf GitHub Pages ver�
 
 ```
 whatsup/
-├── main.js          # Electron-Hauptprozess (Fenster, Sicherheit)
-├── preload.js       # Sichere Brücke für Fenster-Buttons
-└── src/
-    ├── index.html   # Oberfläche
-    ├── style.css    # Design
-    ├── app.js       # Chat-Logik (PeerJS, Freunde, Gruppen, Bilder, Profil)
-    ├── lib.js       # Reine Hilfsfunktionen (Suche, Dateien, Timer, Sicherheitsnummer, Verschlüsselung), getestet
-    ├── qr.js        # QR-Code-Generator ohne Bibliothek, getestet
-    ├── quiz-questions.js # Fragen für das Millionen-Quiz
-    ├── vendor/jsQR.js   # QR-Scanner (jsQR, Apache-2.0), wird erst beim Scannen geladen
-    ├── emojis.js    # Emoji-Auswahl
-    └── achievements.js  # Liste der Erfolge
-tests/               # Tests für src/lib.js, src/qr.js und die Quizfragen (npm test)
-web/                 # Nur Web-Version: Ersatz für preload.js, iPhone-Design, Manifest, Icons
-scripts/build-web.js # Baut die Web-Version aus src/ + web/
-relay/               # Briefkasten-Server (Cloudflare Worker): npm install && npx wrangler deploy
+├── main.js               # Electron-Hauptprozess (Fenster, Sicherheit, Updates)
+├── preload.js            # Sichere Brücke zwischen Fenster und Hauptprozess
+├── popup-preload.js      # Brücke für das eigene Benachrichtigungsfenster
+├── src/
+│   ├── index.html        # Oberfläche
+│   ├── style.css         # Grund-Design
+│   ├── designs.css       # Farben der Designs
+│   ├── fx.js             # Bewegte Hintergründe der Designs
+│   ├── liquid-glass.*    # Design „Liquid Glass“
+│   ├── app.js            # Chat-Logik (PeerJS, Freunde, Gruppen, Bilder, Profil)
+│   ├── lib.js            # Reine Hilfsfunktionen (Suche, Dateien, Timer, Sicherheitsnummer, Verschlüsselung), getestet
+│   ├── qr.js             # QR-Code-Generator ohne Bibliothek, getestet
+│   ├── popup.*           # Benachrichtigungsfenster mit direkter Antwort
+│   ├── drawpad.js        # Zeichenfläche für Kritzelpost
+│   ├── frames.js         # Profilrahmen
+│   ├── emojis.js         # Emoji-Auswahl
+│   ├── achievements.js   # Liste der Erfolge
+│   ├── quiz-questions.js # Fragen für das Millionen-Quiz
+│   └── vendor/jsQR.js    # QR-Scanner (jsQR, Apache-2.0), wird erst beim Scannen geladen
+├── web/                  # Nur Web-Version: Ersatz für preload.js, iPhone-Design, Manifest, Icons
+├── scripts/              # Build-Skripte, z. B. build-web.js baut die Web-Version aus src/ + web/
+├── tests/                # Tests für src/lib.js, src/qr.js und die Quizfragen (npm test)
+├── relay/                # Briefkasten-Server (Cloudflare Worker): npm install && npx wrangler deploy
+├── games/                # Spieleserver für Kritzelpost (Cloudflare Worker)
+├── studio/               # Test-App „WhatsUp Studio“ (Web-Version mit Passwort)
+├── CODES.md              # Alle einlösbaren Codes
+└── SECURITY.md           # Sicherheitsrichtlinie
 ```
 
 ## 🗺️ Ideen für später

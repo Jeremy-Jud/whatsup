@@ -43,14 +43,14 @@ Ohne Konto, ohne Telefonnummer, ohne Server, der deine Nachrichten speichert.
 
 ## ⬇️ Download
 
-**Empfohlen: [WhatsUp-Setup.exe](https://github.com/Jeremy-Jud/whatsup/releases/latest/download/WhatsUp-Setup.exe)** (Windows 10/11, 64-Bit)
-- Doppelklick, und WhatsUp installiert sich in wenigen Sekunden (keine Admin-Rechte nötig).
-- Auf dem Desktop und im Startmenü erscheint eine Verknüpfung.
-- **Updates mit einem Klick** direkt in der App (Einstellungen → Updates).
+| | 🧩 **Installer** (empfohlen) | 📦 **Ohne Installation** |
+|---|---|---|
+| **Datei** | [WhatsUp-Setup.exe](https://github.com/Jeremy-Jud/whatsup/releases/latest/download/WhatsUp-Setup.exe) | [WhatsUp.exe](https://github.com/Jeremy-Jud/whatsup/releases/latest/download/WhatsUp.exe) |
+| **Installation** | Doppelklick, in wenigen Sekunden fertig, keine Admin-Rechte nötig | Keine, läuft direkt, z. B. vom USB-Stick |
+| **Start** | Schnell, mit Verknüpfung auf dem Desktop und im Startmenü | Dauert etwa 15 Sekunden |
+| **Updates** | Mit einem Klick direkt in der App (Einstellungen → Updates) | App öffnet die Download-Seite, neue Version selbst herunterladen |
 
-**Ohne Installation: [WhatsUp.exe](https://github.com/Jeremy-Jud/whatsup/releases/latest/download/WhatsUp.exe)**
-- Läuft direkt, z. B. vom USB-Stick. Der Start dauert etwa 15 Sekunden.
-- Bei Updates öffnet die App die Download-Seite, die neue Version musst du selbst herunterladen.
+Beide laufen unter Windows 10/11 (64-Bit).
 
 Danach Namen eingeben und fertig. Du bekommst deinen eigenen **6-stelligen Code**.
 

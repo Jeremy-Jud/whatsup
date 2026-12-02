@@ -33,4 +33,12 @@ Danach findest du die Belohnung unter **Du → Profil**:
 |------|-----------|
 | `WHATSUPVIP` | 👑 Alle exklusiven Rahmen **und** alle Banner |
 
+## Ohne Code
+
+Rahmen und Banner gibt es auch so:
+- **Punkte-Shop:** Punkte aus Wochen-Challenges gegen Rahmen, Banner und Designs tauschen.
+- **Wochen-Challenges:** Manche Belohnungen gibt es nur durch Mitmachen.
+- **WhatsUp Pro:** gratis ab 10'000 gesendeten Nachrichten, mit allen Rahmen und Bannern außer den Challenge- und Event-Belohnungen.
+- **Geschenke** vom Admin und **Events** wie das Weihnachts-Event.
+
 > Neue Codes werden hier ergänzt. Die Liste in der App steht in `src/app.js` (`REDEEM_CODES`).

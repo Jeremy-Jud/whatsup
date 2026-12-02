@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Sicherheitslücke melden
+    url: https://github.com/Jeremy-Jud/whatsup/security/advisories/new
+    about: Bitte privat melden, nicht als öffentliches Issue.
+  - name: 🌐 Über WhatsUp
+    url: https://jeremy-jud.github.io/whatsup/about/
+    about: Infos, Funktionen und Download.

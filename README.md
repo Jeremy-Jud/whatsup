@@ -20,6 +20,27 @@ Ohne Konto, ohne Telefonnummer, ohne Server, der deine Nachrichten speichert.
 
 ---
 
+<details open>
+<summary><b>📑 Inhalt</b></summary>
+
+- [⬇️ Download](#️-download)
+  - [📱 iPhone & iPad](#-iphone--ipad)
+- [✨ Funktionen](#-funktionen)
+- [🚀 So benutzt du WhatsUp](#-so-benutzt-du-whatsup)
+- [🔑 Auf einem neuen Gerät anmelden](#-auf-einem-neuen-gerät-anmelden)
+- [💾 Backup](#-backup)
+- [📬 Offline-Zustellung](#-offline-zustellung)
+- [🔒 Sicherheit & Datenschutz](#-sicherheit--datenschutz)
+- [🔍 Prüfsumme checken](#-prüfsumme-checken)
+- [🛠️ Selbst bauen](#️-selbst-bauen)
+- [📁 Projektaufbau](#-projektaufbau)
+- [🗺️ Ideen für später](#️-ideen-für-später)
+- [📄 Lizenz](#-lizenz)
+
+</details>
+
+---
+
 ## ⬇️ Download
 
 **Empfohlen: [WhatsUp-Setup.exe](https://github.com/Jeremy-Jud/whatsup/releases/latest/download/WhatsUp-Setup.exe)** (Windows 10/11, 64-Bit)

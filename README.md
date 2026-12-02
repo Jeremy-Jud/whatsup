@@ -81,53 +81,80 @@ Mit **Test senden** kommt nach 5 Sekunden ein echter Test-Push über den Server.
 
 ## ✨ Funktionen
 
+### 💬 Chatten
+
 | | |
 |---|---|
-| 🪟 **Mini-Fenster** | Kompaktes, rahmenloses Fenster (380 × 600), mit 📌 immer im Vordergrund |
 | 🔑 **Freundescode** | Jeder bekommt einen eigenen Code wie `K7M2QX`. Code eingeben, schon seid ihr verbunden |
 | ⚡ **Echtzeit-Chat** | Nachrichten gehen direkt von PC zu PC (Peer-to-Peer) |
 | 👥 **Gruppenchats** | Gruppen erstellen, Freunde hinzufügen, umbenennen, verlassen. Mit Gruppenbild und Beschreibung |
-| 📷 **Bilder & GIFs** | Über 📎, mit Strg+V, per Drag & Drop oder aus dem Windows-Emoji-Feld (Win + .). GIFs bis 25 MB, Bilder werden automatisch verkleinert |
-| 📄 **Dateien** | PDFs, Word, ZIP und alles andere bis 25 MB über 📎, Strg+V oder Drag & Drop. Bei Programmdateien (.exe, .bat …) warnt WhatsUp vor dem Speichern |
-| 🎞️ **GIF-Suche** | GIFs von GIPHY direkt im Emoji-Feld suchen (😊 → Reiter „GIF“). Suchbegriffe gehen an GIPHY, abschaltbar in den Einstellungen |
 | ✍️ **„schreibt…“** | Du siehst, wenn jemand gerade tippt, im Chat und in der Chatliste. In den Einstellungen abschaltbar |
+| @ **Erwähnungen** | In Gruppen @ tippen und jemanden auswählen, oder @alle. Erwähnte bekommen eine eigene Benachrichtigung und ein @ in der Chatliste |
 | ↪️ **Weiterleiten** | Nachrichten, Bilder und Dateien an einen oder mehrere Chats weiterleiten (Rechtsklick bzw. gedrückt halten) |
 | 🔍 **Suche** | Über der Chatliste alle Chats und Nachrichten durchsuchen, mit der Lupe im Chat nur diesen Chat. Groß/klein und Akzente egal |
+| 🕓 **Nachrichten planen** | Nachricht schreiben, ＋ → Nachricht planen und eine Zeit wählen (z. B. „Morgen 7:00“). Gesendet wird, wenn WhatsUp zu der Zeit läuft, auch im Hintergrund, sonst beim nächsten Start |
 | ⏱ **Verschwindende Nachrichten** | Pro Chat einschaltbar: Neue Nachrichten verschwinden nach 24 Stunden, 7 oder 90 Tagen, bei allen im Chat |
-| 💾 **Backup** | Profil, Freunde, Chats, Bilder und Dateien als passwortgeschützte Datei sichern und beim Einrichten wiederherstellen |
+| ✓✓ **Zustellstatus** | 🕓 wartet · ✓ gesendet · ✓✓ angekommen · blaue ✓✓ gelesen. „Info“ zeigt, wer wann gelesen hat |
+| 📬 **Warteschlange** | Nachrichten an Offline-Freunde werden automatisch zugestellt, sobald ihr beide online seid |
+| 🟢 **Online-Status** | Du siehst, wer gerade online ist |
+
+### 📷 Medien & Anrufe
+
+| | |
+|---|---|
+| 📷 **Bilder & GIFs** | Über 📎, mit Strg+V, per Drag & Drop oder aus dem Windows-Emoji-Feld (Win + .). GIFs bis 25 MB, Bilder werden automatisch verkleinert |
+| 🎞️ **GIF-Suche** | GIFs von GIPHY direkt im Emoji-Feld suchen (😊 → Reiter „GIF“). Suchbegriffe gehen an GIPHY, abschaltbar in den Einstellungen |
+| 📄 **Dateien** | PDFs, Word, ZIP und alles andere bis 25 MB über 📎, Strg+V oder Drag & Drop. Bei Programmdateien (.exe, .bat …) warnt WhatsUp vor dem Speichern |
+| 😊 **Emojis** | Emoji-Auswahl mit Kategorien und „Zuletzt benutzt“. Nachrichten nur aus Emojis werden groß angezeigt |
+| 🩷 **Sticker** | Exklusiv für einen Nutzer: Sticker aus eigenen Bildern erstellen (rund, eckig oder ganzes Bild, Größe, Text), speichern und senden. Alle anderen sehen die Sticker nur und können sie weder speichern noch benutzen |
+| 🎤 **Sprachnachrichten** | Mikrofon-Knopf im Chat (erscheint, wenn das Eingabefeld leer ist). Aufnahme mit Live-Pegel, verwerfen oder senden. Abspielen mit Wellenform, Vorspulen per Tippen und 1×/1,5×/2× Tempo. Funktioniert zwischen Windows, iPhone und Browser |
+| 📞 **Anrufe** | Sprach- und Videoanrufe im Einzelchat, direkt verschlüsselt zwischen den Geräten. Eigenes Bild klein in der Ecke (verschiebbar, antippen zum Tauschen), Kamera drehen, stummschalten, Kamera aus. Verpasste Anrufe stehen im Chat |
+| 🌅 **Status** | Wie bei WhatsApp: ein oder mehrere Bilder mit Beschreibung teilen, 24 Stunden sichtbar. Ansehen als Slides (tippen, wischen, gedrückt halten = Pause), Reaktionen mit Emojis, „Angesehen von“ für deine eigenen Status |
+
+### 🎮 Spiele & Spaß
+
+| | |
+|---|---|
 | 🎮 **Mini-Spiele** | Tic-Tac-Toe und Schere, Stein, Papier direkt im Chat (＋ → Spiel). In Gruppen wählst du deinen Gegner, die anderen schauen zu. Bei Schere, Stein, Papier siehst du die Wahl des anderen erst nach deiner eigenen |
 | 💰 **Millionen-Quiz** | 15 Fragen von leicht bis schwer, Geldleiter bis 1 Million mit Sicherheitsstufen bei 500 und 16 000 Fr. und drei Joker (50:50, Publikum, Anruf). Alle im Chat spielen für sich, wer am meisten Geld hat, gewinnt. Gestellte Fragen kommen erst wieder, wenn du alle Fragen einer Stufe gesehen hast |
-| 🕓 **Nachrichten planen** | Nachricht schreiben, ＋ → Nachricht planen und eine Zeit wählen (z. B. „Morgen 7:00“). Gesendet wird, wenn WhatsUp zu der Zeit läuft, auch im Hintergrund, sonst beim nächsten Start |
-| @ **Erwähnungen** | In Gruppen @ tippen und jemanden auswählen, oder @alle. Erwähnte bekommen eine eigene Benachrichtigung und ein @ in der Chatliste |
-| 🔳 **QR-Code** | Deinen Code als QR-Code zeigen (Symbol neben deinem Code) und den deines Freundes mit der Kamera scannen (Symbol im Feld „Code hinzufügen“). Mit der Handy-Kamera gescannt öffnet sich die Web-Version und fragt, ob ihr Freunde werden wollt |
-| 📅 **Wochenrückblick** | Deine Woche in Zahlen: gesendete Nachrichten, Top-Chats, Lieblings-Emoji, aktivster Tag. Montags erscheint ein Hinweis über der Chatliste, sonst unter Einstellungen → Chats. Wird nur auf deinem Gerät berechnet |
-| 🔐 **Sicherheitsnummer** | Wie bei Signal: 60 Ziffern mit einem Freund vergleichen, um sicherzugehen, dass niemand dazwischensitzt |
-| 🧹 **Chat leeren** | Verlauf eines Chats löschen und Speicher freigeben. Übersicht aller Chats nach Größe in den Einstellungen |
-| 🌅 **Status** | Wie bei WhatsApp: ein oder mehrere Bilder mit Beschreibung teilen, 24 Stunden sichtbar. Ansehen als Slides (tippen, wischen, gedrückt halten = Pause), Reaktionen mit Emojis, „Angesehen von“ für deine eigenen Status |
-| 🎤 **Sprachnachrichten** | Mikrofon-Knopf im Chat (erscheint, wenn das Eingabefeld leer ist). Aufnahme mit Live-Pegel, verwerfen oder senden. Abspielen mit Wellenform, Vorspulen per Tippen und 1×/1,5×/2× Tempo. Funktioniert zwischen Windows, iPhone und Browser |
-| 🎁 **Codes einlösen** | Unter Erfolge Codes eingeben und exklusive Profilrahmen (Flammen, Galaxie, Lorbeerkranz, Regenbogen, Diamant) oder Status-Banner freischalten. Alle Codes: [CODES.md](CODES.md) |
 | 🔥 **Streaks** | Wie bei Snapchat: Schreibt ihr euch im Einzelchat jeden Tag beide mindestens eine Nachricht, wächst der Streak (🔥12 hinter dem Namen).  Kurz vor Mitternacht warnt ⏳ und eine Erinnerung; verpasst ihr einen Tag, ist der Streak weg |
-| 🩷 **Sticker** | Exklusiv für einen Nutzer: Sticker aus eigenen Bildern erstellen (rund, eckig oder ganzes Bild, Größe, Text), speichern und senden. Alle anderen sehen die Sticker nur und können sie weder speichern noch benutzen |
-| 📞 **Anrufe** | Sprach- und Videoanrufe im Einzelchat, direkt verschlüsselt zwischen den Geräten. Eigenes Bild klein in der Ecke (verschiebbar, antippen zum Tauschen), Kamera drehen, stummschalten, Kamera aus. Verpasste Anrufe stehen im Chat |
-| 🧭 **Leiste unten** | Status links, Chats in der Mitte, Einstellungen („Du“) rechts |
-| 📱 **Web-Version** | Für iPhone, iPad und Android, chattet direkt mit der Windows-App |
-| 😊 **Emojis** | Emoji-Auswahl mit Kategorien und „Zuletzt benutzt“. Nachrichten nur aus Emojis werden groß angezeigt |
 | 🏆 **Erfolge** | 32 Erfolge zum Freischalten, z. B. 25 Nachrichten, erstes GIF, Nachteule, 7 Tage am Stück oder 5 gewonnene Mini-Spiele |
+| 📅 **Wochenrückblick** | Deine Woche in Zahlen: gesendete Nachrichten, Top-Chats, Lieblings-Emoji, aktivster Tag. Montags erscheint ein Hinweis über der Chatliste, sonst unter Einstellungen → Chats. Wird nur auf deinem Gerät berechnet |
+| 🎁 **Codes einlösen** | Unter Erfolge Codes eingeben und exklusive Profilrahmen (Flammen, Galaxie, Lorbeerkranz, Regenbogen, Diamant) oder Status-Banner freischalten. Alle Codes: [CODES.md](CODES.md) |
+| 🎁 **Geschenke** | Admins verschenken Rahmen, Banner, Pro-Designs oder WhatsUp Pro. Die Person bekommt ein Geschenk mit Konfetti, packt es aus (Bild, Name, Beschreibung, von wem) und fordert es ein |
+| ⭐ **WhatsUp Pro** | Gratis, kein Geld: Wer 10'000 Nachrichten geschickt hat, bekommt den Erfolg „WhatsUp Pro“ und damit Pro (Fortschritt unter 🏆 Erfolge und Du → WhatsUp Pro). Pro bringt das Pro-Abzeichen, exklusive bewegte Designs (Polarlicht, Code-Regen, Vulkan), alle Rahmen und Banner plus animierte Pro-Rahmen und -Banner, die Mini-Spiele 4 gewinnt und Galgenmännchen, Kritzelpost starten und den Streak-Retter (einmal im Monat einen verpassten Tag retten). Admins haben Pro immer und können es verschenken. Ohne Pro geht nichts verloren |
+| 🎄 **Weihnachts-Event** | Eigener Reiter „Event“ mit leuchtendem Weihnachtsbaum, Fortschrittsbalken und Countdown. Schreiben alle zusammen 10 000 Nachrichten bis Weihnachten, bekommt jeder, der mitgemacht hat, den exklusiven Rahmen „Weihnachtsmütze“, den es danach nie wieder gibt |
+
+### 🎨 Profil & Design
+
+| | |
+|---|---|
 | 🖼️ **Profil** | Profilbild, Name und Status. Deine Freunde sehen dein Bild und deine Erfolge |
 | 🐱 **Profilrahmen** | 11 Rahmen fürs Profilbild: Katzenohren, Hasenohren, Teufelshörner, Heiligenschein, Krone, Partyhut, Kopfhörer, Blumenkranz, Herzen, Funkeln, Neon |
 | 🎨 **Designs** | Unter Du → Personalisieren: **Liquid Glass** (schwebende Glasleisten, die Licht brechen, bewegter Farbhintergrund, hell & dunkel) und bewegte Welten: 🌌 Galaxy mit Sternschnuppen, 🌆 Synthwave, 🐠 Tiefsee, 🌸 Kirschblüte, ❄️ Winterzauber, ✨ Glühwürmchen, 🫧 Lavalampe, ⛈️ Gewitter, 🌅 Abendrot, 🪙 Goldstaub. Dazu das gewohnte Standard-Design |
-| ⭐ **WhatsUp Pro** | Gratis, kein Geld: Wer 10'000 Nachrichten geschickt hat, bekommt den Erfolg „WhatsUp Pro“ und damit Pro (Fortschritt unter 🏆 Erfolge und Du → WhatsUp Pro). Pro bringt das Pro-Abzeichen, exklusive bewegte Designs (Polarlicht, Code-Regen, Vulkan), alle Rahmen und Banner plus animierte Pro-Rahmen und -Banner, die Mini-Spiele 4 gewinnt und Galgenmännchen, Kritzelpost starten und den Streak-Retter (einmal im Monat einen verpassten Tag retten). Admins haben Pro immer und können es verschenken. Ohne Pro geht nichts verloren |
-| 🎁 **Geschenke** | Admins verschenken Rahmen, Banner, Pro-Designs oder WhatsUp Pro. Die Person bekommt ein Geschenk mit Konfetti, packt es aus (Bild, Name, Beschreibung, von wem) und fordert es ein |
-| 🎄 **Weihnachts-Event** | Eigener Reiter „Event“ mit leuchtendem Weihnachtsbaum, Fortschrittsbalken und Countdown. Schreiben alle zusammen 10 000 Nachrichten bis Weihnachten, bekommt jeder, der mitgemacht hat, den exklusiven Rahmen „Weihnachtsmütze“, den es danach nie wieder gibt |
+| 🌓 **Hell & Dunkel** | Schlichtes Design, hell oder dunkel passend zu Windows |
+
+### 🖥️ App & Geräte
+
+| | |
+|---|---|
+| 🪟 **Mini-Fenster** | Kompaktes, rahmenloses Fenster (380 × 600), mit 📌 immer im Vordergrund |
+| 🧭 **Leiste unten** | Status links, Chats in der Mitte, Einstellungen („Du“) rechts |
+| 📱 **Web-Version** | Für iPhone, iPad und Android, chattet direkt mit der Windows-App |
+| 🔳 **QR-Code** | Deinen Code als QR-Code zeigen (Symbol neben deinem Code) und den deines Freundes mit der Kamera scannen (Symbol im Feld „Code hinzufügen“). Mit der Handy-Kamera gescannt öffnet sich die Web-Version und fragt, ob ihr Freunde werden wollt |
 | 🔔 **Benachrichtigungen** | Windows-Benachrichtigungen wie bei Teams/Discord mit Profilbild, blinkende Taskleiste und roter Zähler am Taskleisten-Icon. Ein Klick öffnet den Chat |
 | ↩️ **Direkt antworten** | Wie bei Teams direkt in der Benachrichtigung antworten, ohne WhatsUp zu öffnen. `Enter` sendet, `Shift+Enter` macht eine neue Zeile (eigenes Benachrichtigungsfenster unten rechts, in den Einstellungen abschaltbar) |
 | 🖥️ **Hintergrund** | ✕ schließt nicht, WhatsUp läuft unten rechts im Infobereich weiter. Optional mit Windows starten |
 | 🔄 **Updates** | In der App nach Updates suchen und direkt installieren |
-| 🌓 **Hell & Dunkel** | Schlichtes Design, hell oder dunkel passend zu Windows |
-| 🟢 **Online-Status** | Du siehst, wer gerade online ist |
-| ✓✓ **Zustellstatus** | 🕓 wartet · ✓ gesendet · ✓✓ angekommen · blaue ✓✓ gelesen. „Info“ zeigt, wer wann gelesen hat |
-| 📬 **Warteschlange** | Nachrichten an Offline-Freunde werden automatisch zugestellt, sobald ihr beide online seid |
+
+### 🔐 Sicherheit & Daten
+
+| | |
+|---|---|
+| 🔐 **Sicherheitsnummer** | Wie bei Signal: 60 Ziffern mit einem Freund vergleichen, um sicherzugehen, dass niemand dazwischensitzt |
 | 💾 **Lokaler Verlauf** | Chats bleiben nur auf deinem Gerät gespeichert, in der Windows-App verschlüsselt |
+| 💾 **Backup** | Profil, Freunde, Chats, Bilder und Dateien als passwortgeschützte Datei sichern und beim Einrichten wiederherstellen |
+| 🧹 **Chat leeren** | Verlauf eines Chats löschen und Speicher freigeben. Übersicht aller Chats nach Größe in den Einstellungen |
 
 ## 🚀 So benutzt du WhatsUp
 

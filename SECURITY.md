@@ -6,6 +6,7 @@
 |---------|--------------------|
 | 1.x (neueste) | ✅ |
 | ältere | ❌ |
+| Web-Version | ✅ immer die neueste (wird automatisch aktualisiert) |
 
 Bitte nutze immer die [neueste Version](https://github.com/Jeremy-Jud/whatsup/releases/latest).
 

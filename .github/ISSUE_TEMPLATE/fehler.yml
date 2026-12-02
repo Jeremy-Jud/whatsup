@@ -1,0 +1,48 @@
+name: 🐞 Fehler melden
+description: Etwas funktioniert in WhatsUp nicht wie erwartet
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke fürs Melden! Bitte keine Sicherheitslücken hier melden, sondern über die [Sicherheitsrichtlinie](https://github.com/Jeremy-Jud/whatsup/blob/main/SECURITY.md).
+  - type: textarea
+    id: was
+    attributes:
+      label: Was ist passiert?
+      description: Was hast du erwartet, und was ist stattdessen passiert?
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: So kann man es nachstellen
+      placeholder: |
+        1. Chat öffnen
+        2. Auf … klicken
+        3. …
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Steht unter Du → Updates.
+      placeholder: z. B. 1.44.0
+    validations:
+      required: true
+  - type: dropdown
+    id: geraet
+    attributes:
+      label: Gerät
+      options:
+        - Windows (Installer)
+        - Windows (ohne Installation)
+        - iPhone / iPad (Web-Version)
+        - Android (Web-Version)
+        - Browser am PC (Web-Version)
+    validations:
+      required: true
+  - type: textarea
+    id: bilder
+    attributes:
+      label: Screenshots
+      description: Optional. Bitte keine privaten Chats oder Codes zeigen.

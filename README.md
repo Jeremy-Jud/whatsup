@@ -293,10 +293,12 @@ whatsup/
 ├── web/                  # Nur Web-Version: Ersatz für preload.js, iPhone-Design, Manifest, Icons
 ├── scripts/              # Build-Skripte, z. B. build-web.js baut die Web-Version aus src/ + web/
 ├── tests/                # Tests für src/lib.js, src/qr.js und die Quizfragen (npm test)
-├── relay/                # Briefkasten-Server (Cloudflare Worker): npm install && npx wrangler deploy
-├── games/                # Spieleserver für Kritzelpost (Cloudflare Worker)
+├── relay/                # Briefkasten-Server (Cloudflare Worker), siehe relay/README.md
+├── games/                # Spieleserver für Kritzelpost (Cloudflare Worker), siehe games/README.md
 ├── studio/               # Test-App „WhatsUp Studio“ (Web-Version mit Passwort)
+├── .github/              # Issue- und PR-Vorlagen, Workflow für die Web-Version, Dependabot
 ├── CODES.md              # Alle einlösbaren Codes
+├── CONTRIBUTING.md       # So kannst du mithelfen
 └── SECURITY.md           # Sicherheitsrichtlinie
 ```
 

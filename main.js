@@ -91,6 +91,10 @@ function createWindow() {
     win.hide();
     win.webContents.send('win:hidden');
   });
+  // Fenster weg (geschlossen/versteckt oder minimiert)? Dann spielt die App nichts ab – auch wenn Windows die Seite
+  // kurz für sichtbar hält (z. B. beim Anschliessen eines Bildschirms).
+  const sendAway = () => { if (win && !win.isDestroyed()) win.webContents.send('win:away', !win.isVisible() || win.isMinimized()); };
+  ['show', 'hide', 'minimize', 'restore'].forEach((ev) => win.on(ev, sendAway));
   win.on('focus', () => win.flashFrame(false));
   win.on('closed', () => { if (popup && !popup.isDestroyed()) popup.destroy(); });
 

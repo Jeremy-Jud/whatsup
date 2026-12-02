@@ -1821,7 +1821,34 @@
     delete unread[chatId];
     sendMessage(chatId, text, null);
   });
+  // Fenster geschlossen (WhatsUp läuft im Hintergrund weiter) oder minimiert: nichts abspielen.
+  let winAway = false;
+  if (window.chatboxWindow.onAway) {
+    window.chatboxWindow.onAway((away) => {
+      winAway = away;
+      if (away) reels.pauseAll(); else if (view === 'viewReels') reels.playVisible();
+    });
+  }
+  // Geschlossen = wie beendet: Wiedergaben und offene Fenster zu, beim nächsten Öffnen sind die Chats zu sehen.
+  // Was weiterlaufen soll, bleibt: Anrufe, Uploads, Senden, ein laufendes Kritzelpost-Spiel (klein als Knopf).
+  function resetForClose() {
+    if (!me) return;
+    try {
+      winAway = true;
+      reels.pauseAll();
+      voice.stop(false); voice.stopPlayback();
+      video.close(); video.closePlayer();
+      music.closePicker();
+      stories.viewer.close();
+      kritzel.minimize();
+      $('viewer').classList.add('hidden');
+      closeMsgMenu(); hideEmoji(); mention.close(); closeModal();
+      if (activeChat || view === 'viewChat') closeChat();
+      else if (view !== 'viewList') { show('viewList'); render(); }
+    } catch (e) { console.error('Zurücksetzen beim Schliessen', e); }
+  }
   window.chatboxWindow.onHidden(() => {
+    resetForClose();
     if (settings.bgHintShown) return;
     settings.bgHintShown = true; saveSettings();
     window.chatboxWindow.notify({ title: 'WhatsUp läuft im Hintergrund weiter', body: 'So verpasst du keine Nachrichten. Zum Öffnen oder Beenden klicke auf das WhatsUp-Symbol unten rechts in der Taskleiste.', silent: true });
@@ -4347,7 +4374,7 @@
       else store.save('kpActive', null);
     }
 
-    return { create, card, open, resume, active: () => !!cur };
+    return { create, card, open, resume, active: () => !!cur, minimize: () => { if (cur && (cur.final || cur.gone)) leaveCurrent(); else show('mini'); } };
   })();
 
   // ================= Wochenrückblick =================
@@ -8014,7 +8041,7 @@
 
     let viewTimer = null;
     function playVisible() {
-      if (view !== 'viewReels' || document.hidden) { pauseAll(); return; }
+      if (view !== 'viewReels' || document.hidden || winAway) { pauseAll(); return; }
       const items = [...feedEl.querySelectorAll('.reel')];
       const cur = items.find((x) => x.dataset.vis === '1');
       if (!cur || !cur._pc || (photoMusic && photoMusic.reel !== cur._reel)) { if (!cur || !cur._pc) stopPhotoMusic(); }

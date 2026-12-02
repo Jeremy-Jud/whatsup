@@ -1826,8 +1826,18 @@
   if (window.chatboxWindow.onAway) {
     window.chatboxWindow.onAway((away) => {
       winAway = away;
-      if (away) reels.pauseAll(); else if (view === 'viewReels') reels.playVisible();
+      if (away) releaseMedia(); else if (view === 'viewReels') reels.playVisible();
     });
+  }
+  // Was gerade nicht spielt, ganz entladen (nicht nur pausieren): Sonst zeigt Windows es weiter als Medium mit ▶ an,
+  // und eine Medientaste oder ein neu angeschlossenes Gerät (z. B. Bildschirm per HDMI) startet es wieder.
+  // Was noch spielt (z. B. eine Sprachnachricht bei minimiertem Fenster), läuft weiter. Anrufe nutzen srcObject und bleiben.
+  function releaseMedia() {
+    try {
+      reels.unloadAll();
+      voice.release();
+      document.querySelectorAll('video[src], audio[src]').forEach((m) => { if (m.paused && m.played.length) { m.removeAttribute('src'); m.load(); } });
+    } catch (e) { console.error('Medien entladen', e); }
   }
   // Geschlossen = wie beendet: Wiedergaben und offene Fenster zu, beim nächsten Öffnen sind die Chats zu sehen.
   // Was weiterlaufen soll, bleibt: Anrufe, Uploads, Senden, ein laufendes Kritzelpost-Spiel (klein als Knopf).
@@ -1835,8 +1845,10 @@
     if (!me) return;
     try {
       winAway = true;
-      reels.pauseAll();
-      voice.stop(false); voice.stopPlayback();
+      reels.unloadAll();
+      voice.stop(false); voice.stopPlayback(true);
+      // Alles andere, was schon gespielt hat, ebenfalls entladen (Anrufe nutzen srcObject und bleiben)
+      document.querySelectorAll('video[src], audio[src]').forEach((m) => { if (!m.paused || m.played.length) { m.pause(); m.removeAttribute('src'); m.load(); } });
       video.close(); video.closePlayer();
       music.closePicker();
       stories.viewer.close();
@@ -6654,8 +6666,16 @@
       return box;
     }
     // Chat verlassen: Wiedergabe stoppen
-    function stopPlayback() { player.audio.pause(); }
-    return { el: el_, stop, stopPlayback, recording: () => !!rec, syncComposer };
+    // release: Sprachnachricht auch entladen (siehe reels.unloadAll), z. B. beim Schliessen des Fensters
+    function stopPlayback(release) {
+      player.audio.pause();
+      if (!release || !player.audio.getAttribute('src')) return;
+      const ui = player.ui;
+      if (ui) { ui.bars.forEach((b) => b.classList.remove('on')); ui.btn.querySelector('use').setAttribute('href', '#i-play'); ui.time.textContent = fmt(ui.dur); }
+      player.audio.removeAttribute('src'); player.audio.load();
+      player.id = null; player.ui = null;
+    }
+    return { el: el_, stop, stopPlayback, release: () => { if (player.audio.paused) stopPlayback(true); }, recording: () => !!rec, syncComposer };
   })();
 
   // ================= Musik für UpReels (feste Auswahl, CC BY 4.0, keine eigenen Dateien) =================
@@ -8078,6 +8098,12 @@
       if (mode === 'feed' && i >= items.length - 3) loadFeed(false);
     }
     function pauseAll() { feedEl.querySelectorAll('video').forEach((v) => { if (!v.paused) v.pause(); }); stopPhotoMusic(); }
+    // Videos ganz entladen (nicht nur pausieren): Sonst zeigt Windows sie weiter als Medium mit ▶ an, und eine
+    // Medientaste oder ein neu angeschlossenes Gerät kann sie wieder starten. playVisible lädt sie wieder (data-src).
+    function unloadAll() {
+      feedEl.querySelectorAll('video').forEach((v) => { v.pause(); if (v.getAttribute('src')) { v.removeAttribute('src'); v.load(); } });
+      stopPhotoMusic();
+    }
 
     // Musik eines Foto-Beitrags: Ausschnitt in Schleife, Lautstärke wie vom Ersteller gewählt
     let photoMusic = null; // { reel, node, gain, vol }
@@ -8430,7 +8456,7 @@
       return wrap;
     }
 
-    return { openFeed, upload, pauseAll, playVisible, profileSection, closeSheet, canPost, post, sheetOpen: () => !!$('reelSheet') };
+    return { openFeed, upload, pauseAll, unloadAll, playVisible, profileSection, closeSheet, canPost, post, sheetOpen: () => !!$('reelSheet') };
   })();
 
   // ================= Anrufe (Audio & Video, direkt über WebRTC, Ende-zu-Ende verschlüsselt) =================

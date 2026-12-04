@@ -183,6 +183,7 @@
     store.save('me', me); store.save('contacts', contacts); store.save('groups', groups);
     store.save('leftGroups', leftGroups); store.save('blocked', blocked); store.save('unread', unread);
     store.save('stats', stats); store.save('achievements', unlocked); store.save('recentEmojis', recentEmojis);
+    if (me) { try { relay.saveNames(); } catch {} } // Namen, Gruppen und Schlüssel für die Push-Anzeige (relay gibt es erst nach dem Start)
   }
 
   const saveTimers = {};
@@ -403,6 +404,7 @@
     p.on('connection', (conn) => {
       if (p !== peer) { conn.close(); return; }
       if (conn.peer.startsWith(LOGIN_PREFIX)) login.incoming(conn); // neues Gerät will sich anmelden
+      else if (awayNow()) conn.close(); // im Hintergrund nicht erreichbar: der andere schickt über den Briefkasten mit Push
       else setupConn(conn, false);
     });
     p.on('call', (mc) => { if (p === peer) calls.incoming(mc); else mc.close(); });
@@ -456,9 +458,11 @@
   // und der Online-Status bleibt aus). Darum den TURN-Zugang nicht erst beim ersten Anruf holen.
   function connectAll() { refreshIce(); wantedCodes().forEach(connectTo); }
 
+  const allConns = new Set(); // auch ältere, ersetzte Verbindungen (die bleiben offen, siehe unten)
   function setupConn(conn, mine) {
     const code = codeOf(conn.peer);
     if (!CODE_RE.test(code) || blocked.includes(code)) { conn.close(); return; }
+    allConns.add(conn);
 
     conn.on('open', () => {
       delete connecting[code];
@@ -480,13 +484,13 @@
       if (data && (data.type === 'ping' || data.type === 'pong')) {
         conn.wuHb = true;
         // Antwort auf genau dieser Verbindung (nicht über conns[code] – das kann eine andere sein)
-        if (data.type === 'ping') { try { conn.send({ type: 'pong' }); } catch {} }
+        if (data.type === 'ping' && !awayNow()) { try { conn.send({ type: 'pong' }); } catch {} } // im Hintergrund: nicht als erreichbar melden
         if (conns[code] === conn) markPresence();
         return;
       }
       try { handleData(code, data); } catch (e) { console.error(e); }
     });
-    const drop = () => { if (conns[code] === conn) delete conns[code]; scheduleRender(); };
+    const drop = () => { allConns.delete(conn); if (conns[code] === conn) delete conns[code]; scheduleRender(); };
     conn.on('close', drop);
     conn.on('error', drop);
   }
@@ -548,7 +552,25 @@
     connectAll();
     markPresence();
   }
-  document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else wake(false); });
+  // Web-App im Hintergrund (iPhone friert sie gleich ein): Direktverbindungen schliessen, damit Freunde sofort merken,
+  // dass wir weg sind, und Nachrichten gleich über den Briefkasten mit Push schicken. Sonst galten wir noch eine Weile
+  // als online, Nachrichten gingen erst ins Leere und kamen verspätet (oder bis zum nächsten Öffnen gar nicht) an.
+  // Kurz warten, damit Bestätigungen für gerade Empfangenes noch rausgehen (sonst schickt der andere doppelt).
+  const webApp = () => document.documentElement.classList.contains('is-web');
+  const awayNow = () => webApp() && document.hidden && !calls.active();
+  function goAway() {
+    if (!me || !webApp()) return;
+    relayPending(); // Offline-Empfänger sofort über den Briefkasten, bevor die App eingefroren wird
+    setTimeout(() => {
+      if (!awayNow()) return;
+      Object.keys(conns).forEach((code) => delete conns[code]);
+      allConns.forEach((c) => { try { c.close(); } catch {} });
+      allConns.clear();
+      Object.keys(connecting).forEach((c) => delete connecting[c]);
+      markPresence();
+    }, 1500);
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { hiddenAt = Date.now(); goAway(); } else wake(false); });
   window.addEventListener('pageshow', (e) => { if (e.persisted) wake(true); }); // aus dem Seiten-Cache zurück
   window.addEventListener('online', () => wake(true));                           // Netz wieder da / gewechselt
   window.addEventListener('offline', () => setNet(false));
@@ -781,7 +803,7 @@
         if (forMe) mention.mark(chatId, true);
         const title = gid ? (forMe ? `${nameOf(from)} hat dich in „${groups[gid].name}“ erwähnt` : `${groups[gid].name} – ${nameOf(from)}`) : nameOf(from);
         notify(title, preview(msg), {
-          chatId, icon: contacts[from] && contacts[from].avatar,
+          chatId, icon: contacts[from] && contacts[from].avatar, tag: 'm-' + id,
           replyPlaceholder: gid ? `Antwort an ${groups[gid].name}…` : `Antwort an ${nameOf(from)}…`,
         });
       }
@@ -1765,11 +1787,17 @@
       body: opts.chatId && !settings.preview ? 'Neue Nachricht' : String(body).slice(0, 200),
       icon,
       chatId: opts.chatId || null,
+      tag: opts.tag || null,
       replyPlaceholder: opts.replyPlaceholder || null,
       silent: !settings.sound,
     });
     if (!opts.icon) send(null);
     else toPng(opts.icon).then(send, () => send(null));
+  }
+
+  // Web: Benachrichtigungen von Chats, die nicht mehr ungelesen sind, aus der Mitteilungszentrale entfernen
+  function syncNotes() {
+    if (window.chatboxWindow.clearNotifications) window.chatboxWindow.clearNotifications(Object.keys(unread).filter((k) => unread[k]));
   }
 
   // Profilbilder sind WebP – Windows-Benachrichtigungen brauchen PNG
@@ -1793,6 +1821,7 @@
   function updateBadge() {
     const n = Object.values(unread).reduce((a, b) => a + (b || 0), 0);
     if (n === lastBadge) return;
+    if (n < lastBadge) syncNotes();
     lastBadge = n;
     if (!n) { window.chatboxWindow.setBadge(0, null); return; }
     const cv = document.createElement('canvas');
@@ -5796,10 +5825,11 @@
   $('setNotify').onchange = (e) => {
     settings.notify = e.target.checked; saveSettings(); renderNotifyRows();
     if (settings.notify) setTimeout(() => relay.setupPush(), 2000); // nach der Erlaubnis-Abfrage
+    else relay.removePush(); // aus: auch keine Pushs mehr aufs Handy
   };
   $('setPopup').onchange = (e) => { settings.popupNotify = e.target.checked; saveSettings(); sendPrefs(); };
-  $('setSound').onchange = (e) => { settings.sound = e.target.checked; saveSettings(); };
-  $('setPreview').onchange = (e) => { settings.preview = e.target.checked; saveSettings(); };
+  $('setSound').onchange = (e) => { settings.sound = e.target.checked; saveSettings(); relay.saveNames(); };
+  $('setPreview').onchange = (e) => { settings.preview = e.target.checked; saveSettings(); relay.saveNames(); };
   $('setBackground').onchange = (e) => { settings.runInBackground = e.target.checked; saveSettings(); sendPrefs(); };
   $('setLogin').onchange = (e) => { settings.openAtLogin = e.target.checked; saveSettings(); sendPrefs(); };
   $('setLeaderboard').onchange = (e) => {
@@ -9926,8 +9956,33 @@
         const s = sub.toJSON();
         const ts = Date.now();
         await post(`/v1/push/${me.code}`, { sub: s, ts, sig: await sign(`push|${me.code}|${ts}|${s.endpoint}`) });
+        pushAt = Date.now();
         return true;
       } catch (e) { console.warn('Push:', e); return false; }
+    }
+    // Beim Zurückkehren: Hat das iPhone das Push-Abo gelöscht (passiert ab und zu), gleich ein neues anlegen.
+    // Sonst kamen keine Pushs mehr, bis man WhatsUp ganz neu startete. Ausserdem alle 6 Stunden beim Server auffrischen.
+    let pushAt = 0;
+    async function checkPush() {
+      if (!ready || !document.documentElement.classList.contains('is-web') || !('PushManager' in window) || !navigator.serviceWorker) return;
+      if (!('Notification' in window) || Notification.permission !== 'granted' || !settings.notify) return;
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        if (!(await reg.pushManager.getSubscription()) || Date.now() - pushAt > 6 * 3600000) await setupPush();
+      } catch (e) { console.warn('Push prüfen:', e); }
+    }
+    // Benachrichtigungen ausgeschaltet: Push-Abo beim Server und im Browser abmelden
+    async function removePush() {
+      if (!ready || !document.documentElement.classList.contains('is-web') || !('PushManager' in window) || !navigator.serviceWorker) return;
+      try {
+        const reg = await navigator.serviceWorker.ready;
+        const sub = await reg.pushManager.getSubscription();
+        if (!sub) return;
+        const endpoint = sub.endpoint, ts = Date.now();
+        await post(`/v1/push/${me.code}`, { sub: { endpoint }, remove: true, ts, sig: await sign(`push|${me.code}|${ts}|${endpoint}`) }).catch(() => {});
+        await sub.unsubscribe();
+        pushAt = 0;
+      } catch (e) { console.warn('Push abmelden:', e); }
     }
     // Test-Push an dieses Gerät (kommt 5 s später, auch bei gesperrtem Handy)
     async function pushTest() {
@@ -9938,12 +9993,23 @@
         return r && r.ok ? 'ok' : 'nopush';
       } catch (e) { console.warn('Push-Test:', e); return 'error'; }
     }
-    // Namen und Profilbilder für die Push-Anzeige im Service Worker bereitlegen
-    function saveNames() {
+    // Für die Push-Anzeige im Service Worker bereitlegen: Namen, Profilbilder, Gruppennamen, die öffentlichen
+    // Schlüssel der Freunde (zum Prüfen, ob eine Nachricht echt ist) und die eigenen Einstellungen.
+    // Damit kann der Service Worker die wartende Nachricht selbst öffnen und den richtigen Text zeigen.
+    let namesTimer = 0;
+    function saveNames() { clearTimeout(namesTimer); namesTimer = setTimeout(saveNamesNow, 1500); }
+    function saveNamesNow() {
+      if (!me) return;
       const names = {};
       Object.entries(contacts).forEach(([c, v]) => { names[c] = v.name; });
       db.put('keys', 'pushNames', names).catch(() => {});
       if (!document.documentElement.classList.contains('is-web')) return;
+      const keys = {}, gs = {};
+      Object.entries(contacts).forEach(([c, v]) => { const k = v.keys && pubJwk(v.keys.sign); if (k) keys[c] = k; });
+      Object.entries(groups).forEach(([g, v]) => { if (v && v.name) gs[g] = v.name; });
+      db.put('keys', 'pushKeys', keys).catch(() => {});
+      db.put('keys', 'pushGroups', gs).catch(() => {});
+      db.put('keys', 'pushCfg', { code: me.code, relay: url(), preview: settings.preview !== false, sound: settings.sound !== false }).catch(() => {});
       const icons = {};
       Promise.all(Object.entries(contacts).filter(([, v]) => v.avatar).map(([c, v]) =>
         toPng(v.avatar).then((png) => { icons[c] = png; }, () => {})))
@@ -10084,12 +10150,12 @@
     setInterval(() => pro.refresh(), 2 * 60000);
     setInterval(() => { if (xmas.visible()) xmas.refresh(); }, 5 * 60000); // Stand des Events
     setInterval(() => pro.refreshOthers(), 30 * 60000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { poll().then(syncNotes); checkPush(); } });
     if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.type === 'relay-poll') poll(); });
     window.addEventListener('online', () => poll());
 
     return {
-      start, poll, send, setupPush, pushTest, saveNames, renderRelayStatus, reportAchievements, achStats, reportSeen, adminUsers, isAdmin, ice, pro: proApi, event: eventApi,
+      start, poll, send, setupPush, removePush, pushTest, saveNames, renderRelayStatus, reportAchievements, achStats, reportSeen, adminUsers, isAdmin, ice, pro: proApi, event: eventApi,
       newIdentity, rotationRequest, rotate, serverHasKey, enabled, url, backupKeys, importBackupKeys,
       canSend: (code) => ready && enabled() && known[code] !== false,
       ready: () => ready && enabled(),

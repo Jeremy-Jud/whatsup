@@ -40,7 +40,7 @@
       body: n.body || '',
       icon: n.icon || 'icon-192.png',
       badge: 'icon-192.png',
-      tag: n.chatId || undefined,
+      tag: n.tag || n.chatId || undefined, // gleicher Tag wie beim Push: ersetzt ihn, statt doppelt zu melden
       silent: !!n.silent,
       data: { chatId: n.chatId || null },
     };
@@ -78,6 +78,15 @@
     setPrefs: noop,
     onNotificationClick: (fn) => { clickHandler = fn; },
     onNotificationReply: noop,
+    // Benachrichtigungen gelesener Chats wegräumen (keep = Chats, die noch ungelesen sind)
+    clearNotifications: (keep) => {
+      if (!hasSW) return;
+      const k = new Set(keep || []);
+      (swReg ? Promise.resolve(swReg) : navigator.serviceWorker.ready)
+        .then((r) => r.getNotifications())
+        .then((list) => list.forEach((n) => { const c = n.data && n.data.chatId; if (n.tag !== 'test' && !(c && k.has(c))) n.close(); }))
+        .catch(noop);
+    },
     testReply: noop,
     ready: () => {
       appReady = true;
@@ -126,7 +135,7 @@
       if (!standalone) {
         info.textContent = 'Tipp: In Safari auf „Teilen“ → „Zum Home-Bildschirm“ tippen. Dann läuft WhatsUp wie eine eigene App im Vollbild.';
       } else {
-        info.textContent = 'Auf iPhone und iPad kommen Nachrichten nur an, solange WhatsUp geöffnet ist.';
+        info.textContent = 'Ist WhatsUp zu, bekommst du neue Nachrichten als Mitteilung, sobald du Benachrichtigungen erlaubst.';
       }
     }
   });
